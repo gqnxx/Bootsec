@@ -1,0 +1,13 @@
+### Web Application Security
+
+<!-- bs:section=platform.web -->
+
+| Action | Evidence | Owner | Frequency |
+|--------|----------|-------|-----------|
+| <!-- bs:key=web.csp --> Configure Content Security Policy | CSP header config | Dev Lead | Once |
+| <!-- bs:key=web.cors --> Restrict CORS origins | CORS config doc | Dev Lead | Once |
+| <!-- bs:key=web.csrf --> Enable CSRF protection | Framework config | Dev Lead | Once |
+| <!-- bs:key=web.xss --> Sanitize user inputs for XSS | Code review | Dev Lead | Per release |
+| <!-- bs:key=web.https --> Enforce HTTPS everywhere | TLS config | DevOps | Once |
+| <!-- bs:key=web.cookies --> Secure cookie flags (HttpOnly, Secure, SameSite) | Cookie config | Dev Lead | Once |
+| <!-- bs:key=web.headers --> Set security headers (X-Frame-Options, etc.) | Header config | Dev Lead | Once |

@@ -1,0 +1,13 @@
+## Node.js Security
+
+<!-- bs:section=node -->
+| Action | Evidence | Owner | Frequency |
+|--------|----------|-------|-----------|
+| <!-- bs:key=node.helmet --> Use helmet.js for HTTP security headers | package.json includes helmet | Dev | Once |
+| <!-- bs:key=node.ratelimit --> Implement rate limiting (express-rate-limit) | Rate limit middleware configured | Dev | Once |
+| <!-- bs:key=node.validation --> Validate all user input (joi, zod, or yup) | Input validation in controllers | Dev | Per feature |
+| <!-- bs:key=node.csrf --> Enable CSRF protection for forms | csurf or similar configured | Dev | Once |
+| <!-- bs:key=node.npm --> Run npm audit regularly | npm audit in CI | DevOps | Weekly |
+| <!-- bs:key=node.lockfile --> Commit package-lock.json | Lockfile in repo | Dev | Always |
+| <!-- bs:key=node.env --> Use dotenv, never hardcode secrets | .env.example documented | Dev | Once |
+| <!-- bs:key=node.cors --> Configure CORS properly (not *) | Specific origins in cors config | Dev | Once |

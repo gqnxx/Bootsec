@@ -1,0 +1,13 @@
+## Go Security
+
+<!-- bs:section=go -->
+| Action | Evidence | Owner | Frequency |
+|--------|----------|-------|-----------|
+| <!-- bs:key=go.gosec --> Run gosec for security linting | gosec in CI | DevOps | Per PR |
+| <!-- bs:key=go.govuln --> Check deps with govulncheck | govulncheck in CI | DevOps | Weekly |
+| <!-- bs:key=go.sql --> Use parameterized queries (database/sql) | No fmt.Sprintf in SQL | Dev | Per feature |
+| <!-- bs:key=go.template --> Use html/template for HTML output | No text/template for HTML | Dev | Per feature |
+| <!-- bs:key=go.crypto --> Use crypto/rand, not math/rand for secrets | Code review for rand usage | Dev | Per feature |
+| <!-- bs:key=go.tls --> Configure TLS MinVersion to 1.2+ | tls.Config verified | Dev | Once |
+| <!-- bs:key=go.race --> Run tests with -race flag | go test -race in CI | DevOps | Per PR |
+| <!-- bs:key=go.errcheck --> Handle all errors (errcheck linter) | errcheck in CI | DevOps | Per PR |

@@ -1,0 +1,13 @@
+## Java Security
+
+<!-- bs:section=java -->
+| Action | Evidence | Owner | Frequency |
+|--------|----------|-------|-----------|
+| <!-- bs:key=java.owasp --> Run OWASP dependency-check | dependency-check in CI | DevOps | Weekly |
+| <!-- bs:key=java.spotbugs --> Use SpotBugs with security rules | spotbugs in CI | DevOps | Per PR |
+| <!-- bs:key=java.sql --> Use PreparedStatement, never build SQL strings | Code review for SQL | Dev | Per feature |
+| <!-- bs:key=java.deser --> Avoid Java deserialization of untrusted data | No ObjectInputStream on user data | Dev | Per feature |
+| <!-- bs:key=java.xxe --> Disable XXE in XML parsers | XMLInputFactory configured | Dev | Once |
+| <!-- bs:key=java.spring --> Use Spring Security for auth | SecurityConfig documented | Dev | Once |
+| <!-- bs:key=java.tls --> Configure TLS 1.2+ minimum | SSLContext verified | Dev | Once |
+| <!-- bs:key=java.secrets --> Use environment variables for secrets | No secrets in application.properties | Dev | Always |

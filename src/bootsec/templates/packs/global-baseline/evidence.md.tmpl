@@ -1,0 +1,25 @@
+# Evidence Pack
+
+## What to Keep
+
+| Control | Evidence Type | Location | Retention |
+|---------|--------------|----------|-----------|
+| Risk Register | Spreadsheet | `/evidence/risk/` | 2 years |
+| Access Policy | Signed document | `/evidence/policies/` | Current + 1 prior |
+| Change Records | Tickets/PRs | VCS + Ticketing | 1 year |
+| Incident Reports | Post-mortem docs | `/evidence/incidents/` | 2 years |
+| Supplier Reviews | Assessment forms | `/evidence/suppliers/` | 1 year |
+
+## Folder Structure
+
+```
+evidence/
+├── risk/
+│   └── risk-register-YYYY.xlsx
+├── policies/
+│   └── access-policy-vX.pdf
+├── incidents/
+│   └── incident-YYYY-MM-DD.md
+└── suppliers/
+    └── supplier-assessment-NAME.md
+```

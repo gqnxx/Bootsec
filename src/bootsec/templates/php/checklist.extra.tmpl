@@ -1,0 +1,13 @@
+## PHP Security
+
+<!-- bs:section=php -->
+| Action | Evidence | Owner | Frequency |
+|--------|----------|-------|-----------|
+| <!-- bs:key=php.composer --> Run composer audit regularly | composer audit in CI | DevOps | Weekly |
+| <!-- bs:key=php.sql --> Use PDO with prepared statements | No mysqli_query with interpolation | Dev | Per feature |
+| <!-- bs:key=php.xss --> Use htmlspecialchars for output | Template escaping verified | Dev | Per feature |
+| <!-- bs:key=php.csrf --> Enable CSRF tokens in forms | CSRF middleware active | Dev | Once |
+| <!-- bs:key=php.upload --> Validate file uploads (type, size, name) | Upload validation in place | Dev | Per feature |
+| <!-- bs:key=php.session --> Use secure session settings | session.cookie_secure = true | Dev | Once |
+| <!-- bs:key=php.error --> Disable error display in production | display_errors = Off | DevOps | Once |
+| <!-- bs:key=php.include --> Never include user-controlled paths | Code review for include() | Dev | Per feature |

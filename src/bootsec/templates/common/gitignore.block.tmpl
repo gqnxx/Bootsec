@@ -1,0 +1,35 @@
+# === BEGIN BOOTSEC ===
+# Security-sensitive files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+*.crt
+serviceAccount*.json
+credentials*.json
+secrets*.json
+*-credentials.json
+*.keystore
+*.jks
+
+# IDE and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs and temp
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+# === END BOOTSEC ===

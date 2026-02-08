@@ -1,0 +1,18 @@
+### Core Security Controls
+
+<!-- bs:section=core -->
+
+| Action | Evidence | Owner | Frequency |
+|--------|----------|-------|-----------|
+| <!-- bs:key=access.mfa --> Enable MFA for all admin accounts | Screenshot of MFA settings | CTO | Once + per new admin |
+| <!-- bs:key=access.least_privilege --> Apply least privilege for all accounts | Access matrix doc | DevOps | Per release |
+| <!-- bs:key=secrets.no_repo --> No secrets committed to repository | Pre-commit hook log | DevOps | Per commit |
+| <!-- bs:key=secrets.env_usage --> Secrets loaded from environment only | Code review checklist | Dev Lead | Per release |
+| <!-- bs:key=logging.what --> Log auth events, errors, access changes | Log config doc | DevOps | Once |
+| <!-- bs:key=logging.no_sensitive --> Never log passwords, tokens, PII | Log review | DevOps | Per release |
+| <!-- bs:key=backup.exists --> Backups configured and running | Backup config | DevOps | Once |
+| <!-- bs:key=backup.restore_test --> Test backup restoration | Restore test log | DevOps | Monthly |
+| <!-- bs:key=incident.runbook --> Document incident response steps | Incident runbook | CTO | Yearly review |
+| <!-- bs:key=vendor.review --> Review third-party access | Access review sheet | CTO | Quarterly |
+| <!-- bs:key=patch.cadence --> Define update/patch schedule | Patch policy doc | DevOps | Once |
+| <!-- bs:key=inventory.systems --> Maintain systems inventory | Inventory spreadsheet | DevOps | Quarterly |

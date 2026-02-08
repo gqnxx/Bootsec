@@ -1,0 +1,31 @@
+# Evidence Pack - Enterprise
+
+## What to Keep
+
+| Control | Evidence Type | Location | Retention |
+|---------|--------------|----------|-----------|
+| Security Policy | Signed PDF | `/evidence/policies/` | Current + 2 prior |
+| Risk Assessment | Assessment report | `/evidence/risk/` | 3 years |
+| Access Reviews | Review spreadsheets | `/evidence/access/` | 2 years |
+| Change Records | Tickets/PRs | VCS + Ticketing | 2 years |
+| Incident Reports | Post-mortem docs | `/evidence/incidents/` | 3 years |
+| Training Records | Completion logs | HR system | 3 years |
+| Audit Reports | Audit findings | `/evidence/audits/` | 5 years |
+
+## Folder Structure
+
+```
+evidence/
+├── policies/
+│   └── security-policy-vX.pdf
+├── risk/
+│   └── risk-assessment-YYYY.xlsx
+├── access/
+│   └── access-review-YYYY-Q#.xlsx
+├── incidents/
+│   └── incident-YYYY-###.md
+├── audits/
+│   └── audit-YYYY.pdf
+└── training/
+    └── training-records-YYYY.xlsx
+```

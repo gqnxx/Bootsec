@@ -1,0 +1,12 @@
+### CLI Tool Security
+
+<!-- bs:section=platform.cli -->
+
+| Action | Evidence | Owner | Frequency |
+|--------|----------|-------|-----------|
+| <!-- bs:key=cli.input --> Validate all command-line inputs | Input validation code | Dev Lead | Per release |
+| <!-- bs:key=cli.injection --> Prevent shell injection | Code review | Dev Lead | Per release |
+| <!-- bs:key=cli.credentials --> Use secure credential storage (keychain/vault) | Credential handler doc | Dev Lead | Once |
+| <!-- bs:key=cli.permissions --> Respect file system permissions | Permission handling doc | Dev Lead | Once |
+| <!-- bs:key=cli.temp --> Secure temp file handling | Temp file code review | Dev Lead | Per release |
+| <!-- bs:key=cli.output --> Avoid printing secrets to stdout | Output review | Dev Lead | Per release |

@@ -1,0 +1,30 @@
+NOTICE
+
+Bootsec - Security Bootstrapper
+Copyright (c) 2024 gqnxx
+
+This project generates security documentation and checklists that are inspired
+by well-known security frameworks and control catalogs. The generated content
+uses generic terminology and does not claim certification or compliance with
+any specific standard.
+
+Acknowledgments:
+
+The baseline controls and security guidance in this tool draw inspiration from:
+
+- ISO/IEC 27001:2022 (Information Security Management)
+- NIST Cybersecurity Framework (CSF)
+- CIS Controls (Center for Internet Security)
+- OWASP Application Security Verification Standard (ASVS)
+- Saudi Arabian National Cybersecurity Authority (NCA) guidelines
+- PCI DSS (Payment Card Industry Data Security Standard)
+- HIPAA Security Rule (Health Insurance Portability and Accountability Act)
+- SOC 2 Trust Service Criteria
+
+These frameworks are referenced for educational purposes only. Bootsec does
+not provide legal, compliance, or certification advice. Users should consult
+with qualified professionals for formal compliance requirements.
+
+The generated documentation is provided "as is" without warranty of any kind.
+Users are responsible for adapting the content to their specific needs and
+ensuring it meets their regulatory and business requirements.

@@ -1,0 +1,25 @@
+# Evidence Pack
+
+## What to Keep
+
+| Control | Evidence Type | Location | Retention |
+|---------|--------------|----------|-----------|
+| MFA Enforcement | Admin console screenshot | `/evidence/access/` | 1 year |
+| Access Reviews | Signed spreadsheet | `/evidence/access/` | 1 year |
+| Backup Tests | Restore log + screenshot | `/evidence/ops/` | 1 year |
+| Incident Response | Incident tickets | Ticketing system | 2 years |
+| Vendor Reviews | Review notes | `/evidence/vendors/` | 1 year |
+
+## Folder Structure
+
+```
+evidence/
+├── access/
+│   ├── mfa-screenshot-YYYY-MM.png
+│   └── access-review-YYYY-Q#.xlsx
+├── ops/
+│   ├── backup-test-YYYY-MM.log
+│   └── change-log-YYYY.md
+└── vendors/
+    └── vendor-review-YYYY-Q#.md
+```

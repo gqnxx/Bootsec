@@ -1,0 +1,13 @@
+## Ruby Security
+
+<!-- bs:section=ruby -->
+| Action | Evidence | Owner | Frequency |
+|--------|----------|-------|-----------|
+| <!-- bs:key=ruby.brakeman --> Run Brakeman for Rails security | brakeman in CI | DevOps | Per PR |
+| <!-- bs:key=ruby.bundler --> Run bundle audit regularly | bundle-audit in CI | DevOps | Weekly |
+| <!-- bs:key=ruby.sql --> Use ActiveRecord params, no string interpolation | Code review for SQL | Dev | Per feature |
+| <!-- bs:key=ruby.csrf --> Enable CSRF protection in Rails | protect_from_forgery verified | Dev | Once |
+| <!-- bs:key=ruby.mass --> Use strong parameters | permit() in all controllers | Dev | Per feature |
+| <!-- bs:key=ruby.erb --> Use html_safe sparingly | Code review for html_safe | Dev | Per feature |
+| <!-- bs:key=ruby.secrets --> Use Rails credentials, not ENV for secrets | credentials.yml.enc used | Dev | Once |
+| <!-- bs:key=ruby.ssl --> Force SSL in production | force_ssl = true | Dev | Once |

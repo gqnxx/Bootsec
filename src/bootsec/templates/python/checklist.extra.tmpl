@@ -1,0 +1,13 @@
+## Python Security
+
+<!-- bs:section=python -->
+| Action | Evidence | Owner | Frequency |
+|--------|----------|-------|-----------|
+| <!-- bs:key=python.bandit --> Run bandit for security linting | bandit in CI | DevOps | Per PR |
+| <!-- bs:key=python.safety --> Check dependencies with pip-audit or safety | pip-audit in CI | DevOps | Weekly |
+| <!-- bs:key=python.env --> Use python-dotenv, never hardcode secrets | .env.example documented | Dev | Once |
+| <!-- bs:key=python.sql --> Use parameterized queries (ORM or psycopg2) | No string building in SQL | Dev | Per feature |
+| <!-- bs:key=python.pickle --> Never unpickle untrusted data | Code review for pickle usage | Dev | Per feature |
+| <!-- bs:key=python.yaml --> Use safe_load for YAML | yaml.safe_load only | Dev | Per feature |
+| <!-- bs:key=python.subprocess --> Use list form for subprocess.run | No shell=True with user input | Dev | Per feature |
+| <!-- bs:key=python.typing --> Use type hints for security-critical code | mypy or pyright in CI | DevOps | Per PR |

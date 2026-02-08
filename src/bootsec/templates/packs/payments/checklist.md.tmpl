@@ -1,0 +1,13 @@
+### Payment Security
+
+<!-- bs:section=data.payments -->
+
+| Action | Evidence | Owner | Frequency |
+|--------|----------|-------|-----------|
+| <!-- bs:key=payment.no_log_card --> Never log card numbers | Log review | DevOps | Per release |
+| <!-- bs:key=payment.tokenize --> Use tokenization for card data | Integration doc | Dev Lead | Once |
+| <!-- bs:key=payment.separate_env --> Separate test/prod environments | Infra diagram | DevOps | Once |
+| <!-- bs:key=payment.key_rotate --> Rotate payment API keys | Rotation log | DevOps | Quarterly |
+| <!-- bs:key=payment.fraud --> Enable fraud monitoring | Dashboard config | Product | Once |
+| <!-- bs:key=payment.restrict --> Restrict payment endpoint access | Access config | DevOps | Once |
+| <!-- bs:key=payment.sandbox --> Use sandbox for testing only | Test config | QA | Per release |

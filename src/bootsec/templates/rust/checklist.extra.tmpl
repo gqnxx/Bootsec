@@ -1,0 +1,13 @@
+## Rust Security
+
+<!-- bs:section=rust -->
+| Action | Evidence | Owner | Frequency |
+|--------|----------|-------|-----------|
+| <!-- bs:key=rust.audit --> Run cargo audit regularly | cargo audit in CI | DevOps | Weekly |
+| <!-- bs:key=rust.clippy --> Enable clippy with deny warnings | cargo clippy in CI | DevOps | Per PR |
+| <!-- bs:key=rust.unsafe --> Minimize and document unsafe blocks | Code review for unsafe | Dev | Per feature |
+| <!-- bs:key=rust.panic --> Prefer Result over panic in libraries | No unwrap() in lib code | Dev | Per feature |
+| <!-- bs:key=rust.deps --> Pin dependency versions in Cargo.lock | Commit Cargo.lock | Dev | Always |
+| <!-- bs:key=rust.crypto --> Use ring or rustls for crypto | No openssl unless required | Dev | Per feature |
+| <!-- bs:key=rust.sql --> Use sqlx or diesel with compile-time checks | Parameterized queries only | Dev | Per feature |
+| <!-- bs:key=rust.wasm --> Sanitize WASM inputs if applicable | Input validation for WASM | Dev | Per feature |
