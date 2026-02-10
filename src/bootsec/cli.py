@@ -15,13 +15,27 @@ from bootsec.profiles import Profile
 from bootsec.renderer import detect_project_type, generate_files
 from bootsec.packs import suggest_packs, select_packs_by_layer, list_packs
 
-VERSION = "0.8.0"
+VERSION = "0.9.2"
 BOOTSEC_DIR = ".bootsec"
 GUMROAD_URL = "https://beatdown0x.gumroad.com/l/vytstl"
 
 # UI
 BAR_WIDTH = 24
 CHICK = "🐤"
+
+# ASCII Banner
+BANNER = r"""
+    ____  ____  ____  _______ _________ ______
+   / __ )/ __ \/ __ \/_  __/ / / / ___// ____/
+  / __  / / / / / / / / / / /_/ /\__ \/ __/
+ / /_/ / /_/ / /_/ / / / / __  /___/ / /___
+/_____/\____/\____/ /_/ /_/ /_//____/_____/
+
+  ╔══════════════════════════════════════════════════════╗
+  ║  🛡️  Security baseline for your project              ║
+  ║  ⚡  One command. 60 seconds. You're protected.      ║
+  ╚══════════════════════════════════════════════════════╝
+"""
 
 
 def score_bar(score: int) -> str:
@@ -34,7 +48,8 @@ def score_bar(score: int) -> str:
 
 def print_splash():
     """Print friendly splash."""
-    print(f"\n  {CHICK} bootsec v{VERSION}\n")
+    print(BANNER)
+    print(f"  {CHICK} v{VERSION}\n")
 
 
 def print_seal():
@@ -44,8 +59,8 @@ def print_seal():
 
 def print_help():
     """Print friendly help."""
-    print(f"""
-  {CHICK} bootsec v{VERSION}
+    print(BANNER)
+    print(f"""  {CHICK} v{VERSION}
 
   Security baseline for your project. One command, you're set.
 
