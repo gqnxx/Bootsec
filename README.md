@@ -108,3 +108,7 @@ Auto-selected based on your stack:
 ## License
 
 MIT
+
+---
+
+*Code audited by my buddy Claude. He mass finds bugs at 3am without complaining. Truly built different.*
