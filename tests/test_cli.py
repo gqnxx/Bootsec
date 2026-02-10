@@ -123,4 +123,4 @@ class TestVersion:
             main()
 
         out = capsys.readouterr().out
-        assert "0.9.1" in out
+        assert "0.9.2" in out
