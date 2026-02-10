@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 from bootsec.checks import fast_checks
-from bootsec.profiles import Profile, get_profile
+from bootsec.profiles import Profile
 from bootsec.renderer import detect_project_type, generate_files
 from bootsec.packs import suggest_packs, select_packs_by_layer, list_packs
 
@@ -288,7 +288,7 @@ def cmd_peek(args: list[str]) -> int:
     print()
     print(f"  Total: {len(results)} files")
     print()
-    print(f"  Run 'bootsec go' to apply these changes.")
+    print("  Run 'bootsec go' to apply these changes.")
     print()
     maybe_show_upsell()
     return 0

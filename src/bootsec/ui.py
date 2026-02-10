@@ -206,7 +206,7 @@ def _print_score_plain(
     scope_line: str | None,
 ) -> None:
     """Plain text version of score output."""
-    print(f"\n  -- bootsec --\n")
+    print("\n  -- bootsec --\n")
     print(f"  mode: {mode}")
     if scope_line:
         print(f"  {scope_line}")
@@ -254,7 +254,7 @@ def print_guard_failure(
         console.print("  [dim]Run:[/dim] bootsec go")
         console.print()
     else:
-        print(f"\n  -- guard --\n")
+        print("\n  -- guard --\n")
         print(f"  mode: {mode}")
         if scope_line:
             print(f"  {scope_line}")
@@ -365,7 +365,7 @@ def _print_go_plain(
     show_next: bool,
 ) -> None:
     """Plain version of go summary."""
-    print(f"\n  -- bootsec go --\n")
+    print("\n  -- bootsec go --\n")
 
     print(f"  Created: {len(created)}")
     print(f"  Updated: {len(updated)}")
@@ -418,7 +418,7 @@ def print_peek_summary(
         console.print(f"  [dim]Plan: {len(created)}+ {len(updated)}~[/dim]")
         console.print()
     else:
-        print(f"\n  -- peek --\n")
+        print("\n  -- peek --\n")
         print(f"  Detected: {detected}")
         print(f"  Packs: {', '.join(packs)}")
         print()
