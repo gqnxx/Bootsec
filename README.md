@@ -2,108 +2,94 @@
 
 Security baseline for your project. One command, you're set.
 
-**Fast — under 60 seconds. No network calls.**
+## The Problem
 
-## Quick Start
+You're shipping fast. Security? "We'll add it later."
+
+Later never comes. Then some bot finds your AWS keys on GitHub at 3am.
+
+## The Fix
 
 ```bash
 pip install bootsec
 bootsec go
 ```
 
-That's it. You now have:
-- `.gitignore` that blocks secrets
-- `SECURITY.md` for vulnerability reports
-- `docs/security-checklist.md` pre-launch checklist
-- `.pre-commit-config.yaml` commit guard
+That's it. 60 seconds. Done.
+
+You now have:
+- `.gitignore` that actually blocks secrets
+- `SECURITY.md` so people can report vulns
+- `docs/security-checklist.md` for pre-launch
+- `.pre-commit-config.yaml` that catches mistakes before you commit
+
+No config files. No 200-page docs. No BS.
 
 ## Commands
 
-| Command | Description |
-|---------|-------------|
-| `bootsec go` | Full setup: docs + commit guard |
-| `bootsec guard` | Block commits with issues (pre-commit, <1s) |
-| `bootsec peek` | Preview what `go` would create |
-| `bootsec review` | Preview coverage layers |
-| `bootsec packs` | List all available packs |
+| Command | What it does |
+|---------|--------------|
+| `bootsec go` | Setup everything |
+| `bootsec guard` | Pre-commit check (<1 sec) |
+| `bootsec peek` | Preview before applying |
+| `bootsec packs` | See available packs |
 
-## Flags
+## How It Works
 
-| Flag | Description |
-|------|-------------|
-| `--full` | Allow extra packs beyond auto-selection |
-| `--ci` | Include GitHub Actions security workflow |
+1. **Scans** your repo (Node? Python? Flutter? We got you)
+2. **Generates** security docs for your stack
+3. **Guards** your commits so you don't push secrets
+4. **Merges** with your existing files (never overwrites)
+
+## What You Get
+
+| File | Why |
+|------|-----|
+| `.gitignore` | Blocks secrets, build junk |
+| `.env.example` | Template for env vars |
+| `SECURITY.md` | Vuln reporting |
+| `docs/security-checklist.md` | Pre-launch checklist |
+| `.pre-commit-config.yaml` | Commit guard |
 
 ## Examples
 
 ```bash
-# Basic setup
-bootsec go
-
-# Setup with GitHub Actions
-bootsec go --ci
-
-# Preview changes without writing
-bootsec peek
+bootsec go           # basic setup
+bootsec go --ci      # + GitHub Actions
+bootsec peek         # just preview, no changes
 ```
-
-## How It Works
-
-1. **Auto-detect** — Scans your repo and picks relevant packs (Node, Python, Flutter, etc.)
-2. **Generate** — Creates baseline docs tailored to your stack
-3. **Guard** — Installs pre-commit hooks that block obvious mistakes
-4. **Merge-first** — Never overwrites your existing config
-
-## What Gets Generated
-
-| File | Purpose |
-|------|---------|
-| `.gitignore` | Blocks secrets, build artifacts |
-| `.env.example` | Environment template |
-| `SECURITY.md` | Vulnerability reporting |
-| `docs/security-checklist.md` | Pre-launch checklist |
-| `.pre-commit-config.yaml` | Commit guard |
-
-## Packs
-
-Auto-selected based on your stack:
-
-- **Core** — Always on (MFA, secrets, logging, backups)
-- **Baseline** — Regional defaults
-- **Platform** — API, web, mobile, CLI, SaaS
-- **Data** — Payments, health, PII
 
 ## Design
 
 - Merge, don't overwrite
 - No network calls
-- No framework names in generated docs
-- Pure Python, zero dependencies
+- Pure Python, zero deps
+- Fast. Like, actually fast.
 
 ---
 
-## 🚀 Want More?
+## Want More?
 
-**[Bootsec Pro](https://beatdown0x.gumroad.com/l/vytstl)** unlocks:
+**[Bootsec Pro](https://beatdown0x.gumroad.com/l/vytstl)** unlocks the good stuff:
 
-| Feature | Description |
-|---------|-------------|
-| `bootsec check` | Deep security audit with score (0-100) |
-| `bootsec scan` | Vulnerability detection via OSV |
-| `bootsec deps` | Dependency audit (npm/pip/cargo/go/ruby/php) |
-| `bootsec sbom` | Software Bill of Materials |
-| `bootsec ai` | AI-powered fix suggestions |
+| Command | What it does |
+|---------|--------------|
+| `bootsec check` | Security audit with score (0-100) |
+| `bootsec scan` | Find vulnerable deps |
+| `bootsec deps` | Audit npm/pip/cargo/go/ruby/php |
+| `bootsec sbom` | Generate SBOM |
+| `bootsec ai` | AI fix suggestions |
 
-**85+ secret patterns** • **Docker/K8s checks** • **Supply chain security**
+Plus: **85+ secret patterns**, Docker/K8s checks, supply chain security.
 
-→ **[Get Pro](https://beatdown0x.gumroad.com/l/vytstl)**
+**[Get Pro](https://beatdown0x.gumroad.com/l/vytstl)**
 
 ---
 
 ## Requirements
 
 - Python 3.10+
-- Git (for `guard`)
+- Git
 
 ## License
 
@@ -111,4 +97,4 @@ MIT
 
 ---
 
-*Code audited by my buddy Claude. He mass finds bugs at 3am without complaining. Truly built different.*
+*Code audited by my buddy Claude. He finds bugs at 3am without complaining. Truly built different.*
