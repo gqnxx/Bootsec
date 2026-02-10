@@ -84,7 +84,7 @@ Auto-selected based on your stack:
 
 ## 🚀 Want More?
 
-**[Bootsec Pro](https://bootsec.dev)** unlocks:
+**[Bootsec Pro](https://beatdown0x.gumroad.com/l/vytstl)** unlocks:
 
 | Feature | Description |
 |---------|-------------|
@@ -96,7 +96,7 @@ Auto-selected based on your stack:
 
 **85+ secret patterns** • **Docker/K8s checks** • **Supply chain security**
 
-→ **[Get Pro](https://bootsec.dev)** — $3.99/year
+→ **[Get Pro](https://beatdown0x.gumroad.com/l/vytstl)**
 
 ---
 

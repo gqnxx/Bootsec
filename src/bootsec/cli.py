@@ -17,10 +17,11 @@ from bootsec.packs import suggest_packs, select_packs_by_layer, list_packs
 
 VERSION = "0.8.0"
 BOOTSEC_DIR = ".bootsec"
+GUMROAD_URL = "https://beatdown0x.gumroad.com/l/vytstl"
 
 # UI
 BAR_WIDTH = 24
-CHICK_SPLASH = "🐤"
+CHICK = "🐤"
 
 
 def score_bar(score: int) -> str:
@@ -31,76 +32,106 @@ def score_bar(score: int) -> str:
     return "█" * filled + "░" * empty
 
 
-def omar_comment(score: int) -> str:
-    """Quick feedback based on score."""
-    if score >= 90:
-        return "Beast mode."
-    elif score >= 75:
-        return "Solid."
-    elif score >= 60:
-        return "Decent. Fix the highs."
-    elif score >= 40:
-        return "Needs work."
-    else:
-        return "Fix the red items first."
-
-
 def print_splash():
-    """Print minimal splash."""
-    print(f"\n  {CHICK_SPLASH} bootsec v{VERSION}\n")
+    """Print friendly splash."""
+    print(f"\n  {CHICK} bootsec v{VERSION}\n")
 
 
 def print_seal():
     """Print success seal."""
-    print(f"  {CHICK_SPLASH}")
-
-
-def print_header(cmd: str):
-    """Print minimal header."""
-    print(f"\n  -- {cmd} --\n")
+    print(f"  {CHICK}")
 
 
 def print_help():
-    """Print help."""
+    """Print friendly help."""
     print(f"""
-  bootsec v{VERSION} — security baseline for your project
+  {CHICK} bootsec v{VERSION}
+
+  Security baseline for your project. One command, you're set.
+
+  ─────────────────────────────────────────────────────────────
 
   Commands:
-    go        Apply baseline docs + commit guard
-    guard     Block commits with issues (pre-commit, <1s)
-    peek      Preview what go would create
-    review    Preview coverage layers
-    packs     List all available packs
 
-  Flags:
-    --full    Allow extra packs
-    --ci      Include GitHub Actions
+    bootsec go          Set up security baseline (docs + guard)
+    bootsec guard       Pre-commit check (runs in <1 second)
+    bootsec peek        Preview what 'go' would create
+    bootsec packs       See all available security packs
+
+  Options:
+
+    --ci                Include GitHub Actions workflow
+    --full              Enable extra security packs
+
+  ─────────────────────────────────────────────────────────────
 
   Examples:
-    bootsec go
-    bootsec go --ci
-    bootsec peek
 
-  ─────────────────────────────────────────────────
-  Want more? Deep scans, vulnerability checks, AI fixes
+    $ bootsec go                 # Quick setup
+    $ bootsec go --ci            # Setup + GitHub Actions
+    $ bootsec peek               # See what would be created
 
-  → Get bootsec Pro: https://bootsec.dev
-  ─────────────────────────────────────────────────
+  ─────────────────────────────────────────────────────────────
+
+  {CHICK} Want deeper security scans?
+
+  Bootsec Pro gives you:
+    • Deep scans (85+ secret patterns)
+    • Vulnerability detection
+    • Dependency audits
+    • SBOM generation
+    • AI-powered fixes
+
+  → {GUMROAD_URL}
+
+  ─────────────────────────────────────────────────────────────
+""")
+
+
+def print_pro_feature(cmd: str):
+    """Friendly message for Pro features."""
+    print(f"""
+  {CHICK} Hey! '{cmd}' is a Pro feature.
+
+  ─────────────────────────────────────────────────────────────
+
+  Bootsec Pro includes:
+
+    ✓ check     Deep security audit (85+ secret patterns)
+    ✓ scan      Vulnerability detection (OSV database)
+    ✓ deps      Dependency audits (npm, pip, cargo, go...)
+    ✓ sbom      SBOM generation (CycloneDX, SPDX)
+    ✓ ai        AI-powered fix suggestions
+
+  ─────────────────────────────────────────────────────────────
+
+  Get it here → {GUMROAD_URL}
+
+  After purchase:
+    1. You'll get a license key
+    2. Download bootsec-pro
+    3. Run: bootsec activate YOUR-LICENSE-KEY
+    4. All Pro features unlocked!
+
+  ─────────────────────────────────────────────────────────────
+
+  Thanks for using Bootsec! {CHICK}
 """)
 
 
 def print_upsell():
-    """Show upsell message."""
-    print("""
-  ─
-  🔓 Unlock: deep scans, vuln checks, SBOM, AI fixes
-  → bootsec Pro: https://bootsec.dev
-""")
+    """Friendly upsell message."""
+    tips = [
+        f"Tip: Deep scan your repo with 'bootsec check' → {GUMROAD_URL}",
+        f"Tip: Find vulnerabilities with 'bootsec scan' → {GUMROAD_URL}",
+        f"Tip: Audit dependencies with 'bootsec deps' → {GUMROAD_URL}",
+    ]
+    print(f"\n  {CHICK} {random.choice(tips)}\n")
 
 
 def maybe_show_upsell():
-    """Show upsell 1 in 3 times."""
-    if random.randint(1, 3) == 1:
+    """Show upsell 1 in 4 times."""
+    if random.randint(1, 4) == 1:
         print_upsell()
 
 
@@ -134,7 +165,7 @@ def cmd_go(args: list[str]) -> int:
 
     # Detect project type
     project_type = detect_project_type(directory)
-    print(f"  • Detected: {project_type}")
+    print(f"  Detected: {project_type}")
 
     # Select packs
     suggestions = suggest_packs(directory)
@@ -144,7 +175,7 @@ def cmd_go(args: list[str]) -> int:
     for s in suggestions:
         if s.pack_name in pack_names:
             reasons.append(f"{s.reason} → {s.pack_name}")
-    print(f"  • Packs: {', '.join(pack_names)}")
+    print(f"  Packs: {', '.join(pack_names)}")
 
     # Create profile
     profile = Profile(
@@ -160,7 +191,6 @@ def cmd_go(args: list[str]) -> int:
 
     # Generate files
     results = generate_files(directory, profile, project_type, dry_run=False, pack_names=pack_names)
-    print(f"  • Files: {len(results)} ready")
 
     # Write manifest
     write_manifest(directory, pack_names, project_type, reasons)
@@ -179,12 +209,13 @@ def cmd_go(args: list[str]) -> int:
                 capture_output=True,
                 timeout=30,
             )
-            print("  • pre-commit installed")
+            print("  Pre-commit hooks installed")
         except Exception:
             pass
 
     print()
-    print(f"  Done. {created} created, {updated} updated.")
+    print(f"  Done! Created {created} files, updated {updated}.")
+    print()
     print_seal()
     maybe_show_upsell()
     return 0
@@ -199,7 +230,7 @@ def cmd_guard(args: list[str]) -> int:
     if result.high_count > 0:
         bar = score_bar(result.score)
 
-        print(f"\n  ✗ Guard failed  [{bar}] {result.score}")
+        print(f"\n  ✗ Guard blocked commit  [{bar}] {result.score}/100")
         print()
 
         for f in result.findings[:5]:
@@ -209,6 +240,8 @@ def cmd_guard(args: list[str]) -> int:
         if len(result.findings) > 5:
             print(f"  ... and {len(result.findings) - 5} more")
 
+        print()
+        print("  Fix these issues and try again.")
         print()
         return 1
     else:
@@ -225,12 +258,12 @@ def cmd_peek(args: list[str]) -> int:
     print_splash()
 
     project_type = detect_project_type(directory)
-    print(f"  • Stack: {project_type}")
+    print(f"  Stack: {project_type}")
 
     suggestions = suggest_packs(directory)
     selection = select_packs_by_layer(suggestions, full_mode=full_mode)
     pack_names = selection.all_packs()
-    print(f"  • Packs: {', '.join(pack_names)}")
+    print(f"  Packs: {', '.join(pack_names)}")
     print()
 
     profile = Profile(
@@ -247,11 +280,15 @@ def cmd_peek(args: list[str]) -> int:
     results = generate_files(directory, profile, project_type, dry_run=True, pack_names=pack_names)
 
     print("  Would create/update:")
+    print()
     for r in results:
-        print(f"    [{r.action}] {r.path}")
+        icon = "+" if r.action == "create" else "~"
+        print(f"    {icon} {r.path}")
 
     print()
     print(f"  Total: {len(results)} files")
+    print()
+    print(f"  Run 'bootsec go' to apply these changes.")
     print()
     maybe_show_upsell()
     return 0
@@ -268,11 +305,11 @@ def cmd_review(args: list[str]) -> int:
     selection = select_packs_by_layer(suggestions, full_mode=full_mode)
     pack_names = selection.all_packs()
 
-    print("  Coverage layers:\n")
+    print("  Security coverage:\n")
     for s in suggestions:
         if s.pack_name in pack_names:
-            print(f"  • {s.pack_name}")
-            print(f"    {s.reason}")
+            print(f"    ✓ {s.pack_name}")
+            print(f"      {s.reason}")
             print()
 
     maybe_show_upsell()
@@ -282,14 +319,14 @@ def cmd_review(args: list[str]) -> int:
 def cmd_packs(args: list[str]) -> int:
     """List all available packs."""
     print_splash()
-    print("  Available packs:\n")
+    print("  Available security packs:\n")
 
     for pack in list_packs():
-        print(f"  • {pack.name}")
+        print(f"    • {pack.name}")
         if pack.description:
-            print(f"    {pack.description}")
+            print(f"      {pack.description}")
+        print()
 
-    print()
     maybe_show_upsell()
     return 0
 
@@ -315,7 +352,7 @@ COMMANDS = {
     "init": cmd_go,
 }
 
-# Pro commands that show upsell
+# Pro commands that show friendly upgrade message
 PRO_COMMANDS = {"check", "scan", "deps", "sbom", "ai", "audit", "deep"}
 
 
@@ -336,18 +373,7 @@ def main() -> int:
 
     # Check for Pro command
     if cmd in PRO_COMMANDS:
-        print(f"""
-  '{cmd}' is a Pro feature.
-
-  Get bootsec Pro for:
-  • Deep security scans
-  • Vulnerability detection (OSV)
-  • Dependency audits
-  • SBOM generation
-  • AI-powered fix suggestions
-
-  → https://bootsec.dev
-""")
+        print_pro_feature(cmd)
         return 0
 
     # Run command
@@ -358,12 +384,14 @@ def main() -> int:
             print("\n  Cancelled.")
             return 130
         except Exception as e:
-            print(f"  Error: {e}")
+            print(f"\n  Oops! Something went wrong: {e}")
+            print("  Please report this at: github.com/gqnxx/Bootsec/issues")
             return 1
 
     # Unknown command
-    print(f"  Unknown command: {cmd}")
-    print("  Run 'bootsec help' for usage.")
+    print(f"\n  Unknown command: {cmd}")
+    print("  Run 'bootsec help' to see available commands.")
+    print()
     return 1
 
 
